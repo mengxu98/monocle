@@ -4,10 +4,8 @@
 \alias{differentialGeneTest}
 \title{Tests each gene for differential expression as a function of progress through a biological process, or according to other covariates as specified.}
 \usage{
-differentialGeneTest(cds,
-  fullModelFormulaStr = "expression~sm.ns(Pseudotime, df=3)",
-  reducedModelFormulaStr = "expression~1", cores = 1,
-  relative_expr = TRUE)
+differentialGeneTest(cds, fullModelFormulaStr = "~sm.ns(Pseudotime, df=3)",
+  reducedModelFormulaStr = "~1", cores = 1, relative_expr = TRUE)
 }
 \arguments{
 \item{cds}{a CellDataSet object upon which to perform this operation}
@@ -17,6 +15,8 @@ differentialGeneTest(cds,
 \item{reducedModelFormulaStr}{a formula string specifying the reduced model in differential expression tests (i.e. likelihood ratio tests) for each gene/feature.}
 
 \item{cores}{the number of cores to be used while testing each gene for differential expression}
+
+\item{relative_expr}{Whether to transform expression into relative values}
 }
 \value{
 a data frame containing the p values and q-values from the likelihood ratio tests on the parallel arrays of models.
